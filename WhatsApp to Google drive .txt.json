@@ -1,0 +1,96 @@
+{
+  "name": "WhatsApp to Google Drive",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "Whatsapp",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -96,
+        0
+      ],
+      "id": "ade5da2d-b5c2-48c5-88f4-3793fa105453",
+      "name": "Webhook",
+      "webhookId": "190ea272-f913-46ca-9aa6-c7385b7b0c77"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\nconst message = items[0].json.Body || items[0].json.message;\nreturn [\n  {\n    json: {\n      query: message\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        80,
+        0
+      ],
+      "id": "d4c9ce90-0972-4a13-a2d8-10e352178707",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "filter": {},
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        336,
+        0
+      ],
+      "id": "8a13cf89-a699-4508-bb52-fe96cd2f9694",
+      "name": "Search files and folders",
+      "notesInFlow": false,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "JHNKYwuTCIPx8Aaz",
+          "name": "Google Drive account 3"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "Search files and folders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search files and folders": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "c53f7961-f9f5-441d-b744-aba7d50b1b10",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5897bca25502ae1b00f63c110360317f566b4c660a8b0132b2a31ed5a775de67"
+  },
+  "id": "NQ64s2to8N8sRyaF",
+  "tags": []
+}
